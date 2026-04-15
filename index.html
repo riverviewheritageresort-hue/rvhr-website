@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>River View Heritage Resort | Lakhanpur, Nepal</title>
+<meta name="description" content="River View Heritage Resort — 21 rooms, fun park, events for 20–1000 guests, bar, café, skating & more. Near Mahendra Highway, Lakhanpur, Nepal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Josefin+Sans:wght@300;400;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest: #1a3a2a;
+    --forest-mid: #2c5440;
+    --forest-light: #3d7a58;
+    --gold: #c8992a;
+    --gold-light: #e8b84b;
+    --cream: #faf6ee;
+    --warm: #f2e8d5;
+    --river: #4a8fa8;
+    --river-light: #6fb3cc;
+    --text-dark: #1a1a14;
+    --text-mid: #3a3a2e;
+    --text-muted: #7a7a6a;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Josefin Sans', sans-serif; background: var(--cream); color: var(--text-dark); overflow-x: hidden; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 72px;
+    background: rgba(26,58,42,0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(200,153,42,0.3);
+    transition: all 0.3s;
+  }
+  nav.scrolled { height: 58px; background: rgba(26,58,42,0.99); }
+  .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .nav-logo-icon {
+    width: 42px; height: 42px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; color: var(--forest); font-weight: 700;
+  }
+  .nav-logo-text { color: var(--white); }
+  .nav-logo-text .brand { font-family: 'Playfair Display', serif; font-size: 15px; font-weight: 600; letter-spacing: 0.04em; display: block; }
+  .nav-logo-text .sub { font-size: 9px; letter-spacing: 0.2em; color: var(--gold-light); text-transform: uppercase; }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { color: rgba(255,255,255,0.85); text-decoration: none; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 400; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--gold-light); }
+  .nav-cta { background: var(--gold); color: var(--forest) !important; padding: 9px 22px !important; border-radius: 2px; font-weight: 600 !important; transition: background 0.2s !important; }
+  .nav-cta:hover { background: var(--gold-light) !important; }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+  .hamburger span { display: block; width: 24px; height: 1.5px; background: var(--white); transition: all 0.3s; }
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .mobile-menu { display: none; position: fixed; top: 72px; left: 0; right: 0; background: var(--forest); padding: 20px 5%; flex-direction: column; gap: 20px; z-index: 999; }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { color: rgba(255,255,255,0.85); text-decoration: none; font-size: 13px; letter-spacing: 0.15em; text-transform: uppercase; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  }
+
+  /* ── HERO ── */
+  .hero { min-height: 100vh; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(160deg, rgba(26,58,42,0.78) 0%, rgba(26,58,42,0.45) 50%, rgba(26,58,42,0.82) 100%),
+      url('https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?w=1800&q=80') center/cover no-repeat;
+  }
+  .hero-overlay { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 70%, rgba(74,143,168,0.15) 0%, transparent 70%); }
+  .hero-content { position: relative; z-index: 2; text-align: center; max-width: 860px; padding: 0 24px; animation: fadeUp 1.2s ease both; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(36px); } to { opacity: 1; transform: translateY(0); } }
+  .hero-tagline { font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 24px; display: flex; align-items: center; justify-content: center; gap: 14px; }
+  .hero-tagline::before, .hero-tagline::after { content: ''; display: block; width: 40px; height: 1px; background: var(--gold-light); }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(44px, 7vw, 88px); font-weight: 700; color: var(--white); line-height: 1.08; margin-bottom: 10px; }
+  .hero h1 em { font-style: italic; color: var(--gold-light); }
+  .hero-sub { font-family: 'Cormorant Garamond', serif; font-size: clamp(15px, 2.2vw, 22px); color: rgba(255,255,255,0.78); font-style: italic; margin: 18px 0 40px; font-weight: 300; letter-spacing: 0.02em; }
+  .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary { background: var(--gold); color: var(--forest); padding: 15px 38px; border: none; cursor: pointer; font-family: 'Josefin Sans', sans-serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600; text-decoration: none; transition: all 0.25s; display: inline-block; }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-outline { background: transparent; color: var(--white); padding: 14px 36px; border: 1px solid rgba(255,255,255,0.5); cursor: pointer; font-family: 'Josefin Sans', sans-serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 400; text-decoration: none; transition: all 0.25s; display: inline-block; }
+  .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,0.1); }
+  .hero-scroll { position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%); z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .hero-scroll span { font-size: 9px; letter-spacing: 0.25em; color: rgba(255,255,255,0.5); text-transform: uppercase; }
+  .scroll-line { width: 1px; height: 44px; background: linear-gradient(to bottom, rgba(255,255,255,0.6), transparent); animation: scrollPulse 2s ease-in-out infinite; }
+  @keyframes scrollPulse { 0%,100%{ opacity:0.4; } 50%{ opacity:1; } }
+
+  /* ── STATS BAR ── */
+  .stats-bar { background: var(--forest); display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+  .stat-item { padding: 28px 24px; text-align: center; border-right: 1px solid rgba(255,255,255,0.08); }
+  .stat-item:last-child { border-right: none; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 34px; color: var(--gold-light); font-weight: 600; }
+  .stat-label { font-size: 10px; letter-spacing: 0.18em; color: rgba(255,255,255,0.55); text-transform: uppercase; margin-top: 4px; }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 100px 5%; }
+  .section-tag { font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); font-weight: 600; display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .section-tag::after { content: ''; flex: 0 0 36px; height: 1px; background: var(--gold); }
+  h2.section-title { font-family: 'Playfair Display', serif; font-size: clamp(30px, 4.5vw, 52px); font-weight: 700; line-height: 1.15; color: var(--forest); margin-bottom: 20px; }
+  h2.section-title em { font-style: italic; color: var(--forest-mid); }
+  .section-desc { font-family: 'Cormorant Garamond', serif; font-size: 18px; color: var(--text-muted); line-height: 1.8; font-weight: 300; max-width: 600px; }
+
+  /* ── ABOUT ── */
+  .about { background: var(--cream); overflow: hidden; }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; max-width: 1200px; margin: 0 auto; }
+  .about-images { position: relative; height: 540px; }
+  .about-img-main { position: absolute; top: 0; left: 0; width: 75%; height: 78%; object-fit: cover; border-radius: 2px; box-shadow: 20px 24px 60px rgba(26,58,42,0.22); }
+  .about-img-accent { position: absolute; bottom: 0; right: 0; width: 56%; height: 48%; object-fit: cover; border-radius: 2px; border: 5px solid var(--cream); box-shadow: 10px 12px 36px rgba(26,58,42,0.18); }
+  .about-badge { position: absolute; top: 48%; left: 62%; background: var(--gold); color: var(--forest); width: 88px; height: 88px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; box-shadow: 0 8px 24px rgba(200,153,42,0.4); z-index: 10; }
+  .about-badge .yr { font-size: 26px; font-weight: 700; line-height: 1; }
+  .about-badge .yrtxt { font-size: 8px; letter-spacing: 0.1em; font-family: 'Josefin Sans', sans-serif; text-transform: uppercase; margin-top: 2px; }
+  .about-content .features { margin-top: 36px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .feature-item { display: flex; gap: 14px; align-items: flex-start; }
+  .feature-icon { width: 40px; height: 40px; flex-shrink: 0; background: rgba(200,153,42,0.12); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+  .feature-text strong { display: block; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; color: var(--forest); margin-bottom: 3px; }
+  .feature-text span { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+
+  /* ── ROOMS ── */
+  .rooms { background: var(--forest); }
+  .rooms .section-tag { color: var(--gold-light); }
+  .rooms .section-tag::after { background: var(--gold-light); }
+  .rooms h2.section-title { color: var(--white); }
+  .rooms h2.section-title em { color: var(--gold-light); }
+  .rooms .section-desc { color: rgba(255,255,255,0.6); }
+  .rooms-header { display: flex; justify-content: space-between; align-items: flex-end; max-width: 1200px; margin: 0 auto 52px; flex-wrap: wrap; gap: 20px; }
+  .rooms-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; max-width: 1200px; margin: 0 auto; }
+  .room-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); overflow: hidden; cursor: pointer; transition: transform 0.3s, border-color 0.3s; }
+  .room-card:hover { transform: translateY(-6px); border-color: rgba(200,153,42,0.4); }
+  .room-img-wrap { position: relative; height: 220px; overflow: hidden; }
+  .room-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+  .room-card:hover .room-img-wrap img { transform: scale(1.06); }
+  .room-tag { position: absolute; top: 16px; right: 16px; background: var(--gold); color: var(--forest); font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600; padding: 5px 12px; }
+  .room-body { padding: 24px; }
+  .room-name { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--white); font-weight: 600; margin-bottom: 8px; }
+  .room-desc { font-size: 12px; color: rgba(255,255,255,0.5); line-height: 1.6; margin-bottom: 18px; }
+  .room-amenities { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .amenity-tag { font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.65); padding: 4px 10px; border-radius: 2px; }
+  .room-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 16px; }
+  .room-price { color: var(--gold-light); }
+  .room-price .amt { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 600; }
+  .room-price .per { font-size: 10px; color: rgba(255,255,255,0.4); letter-spacing: 0.08em; }
+  .room-btn { font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); border: 1px solid rgba(200,153,42,0.5); padding: 8px 18px; background: transparent; cursor: pointer; font-family: 'Josefin Sans', sans-serif; transition: all 0.2s; }
+  .room-btn:hover { background: var(--gold); color: var(--forest); }
+  .ac-badge { display: inline-block; font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; background: rgba(74,143,168,0.25); color: var(--river-light); padding: 3px 9px; border-radius: 2px; margin-top: 6px; }
+
+  /* ── ACTIVITIES / EVENTS ── */
+  .activities { background: var(--warm); }
+  .activities-header { max-width: 1200px; margin: 0 auto 56px; }
+  .activities-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: auto auto; gap: 20px; max-width: 1200px; margin: 0 auto; }
+  .act-card { position: relative; overflow: hidden; cursor: pointer; border-radius: 2px; }
+  .act-card:first-child { grid-row: span 2; }
+  .act-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; display: block; min-height: 180px; }
+  .act-card:first-child img { min-height: 440px; }
+  .act-card:hover img { transform: scale(1.07); }
+  .act-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(26,58,42,0.88) 0%, rgba(26,58,42,0.2) 60%, transparent 100%); display: flex; flex-direction: column; justify-content: flex-end; padding: 24px; transition: background 0.3s; }
+  .act-card:hover .act-overlay { background: linear-gradient(to top, rgba(26,58,42,0.95) 0%, rgba(26,58,42,0.4) 80%, transparent 100%); }
+  .act-name { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--white); font-weight: 600; margin-bottom: 4px; }
+  .act-card:first-child .act-name { font-size: 28px; }
+  .act-desc { font-size: 12px; color: rgba(255,255,255,0.7); line-height: 1.5; }
+
+  /* ── EVENTS SECTION ── */
+  .events { background: var(--cream); }
+  .events-wrap { max-width: 1200px; margin: 0 auto; }
+  .events-header { margin-bottom: 52px; }
+  .events-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; }
+  .event-card { background: var(--white); border: 1px solid rgba(26,58,42,0.1); padding: 32px 28px; transition: box-shadow 0.3s, transform 0.3s; }
+  .event-card:hover { box-shadow: 0 16px 48px rgba(26,58,42,0.12); transform: translateY(-4px); }
+  .event-icon { font-size: 32px; margin-bottom: 16px; }
+  .event-name { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--forest); margin-bottom: 10px; }
+  .event-desc { font-size: 13px; color: var(--text-muted); line-height: 1.7; }
+  .event-cap { margin-top: 14px; font-size: 11px; letter-spacing: 0.1em; color: var(--gold); font-weight: 600; text-transform: uppercase; }
+
+  /* ── DINING ── */
+  .dining { background: var(--white); }
+  .dining-wrap { display: grid; grid-template-columns: 1fr 1.2fr; gap: 80px; align-items: center; max-width: 1200px; margin: 0 auto; }
+  .dining-img { position: relative; height: 520px; border-radius: 2px; overflow: hidden; }
+  .dining-img img { width: 100%; height: 100%; object-fit: cover; }
+  .dining-img-badge { position: absolute; bottom: 28px; left: -20px; background: var(--forest); color: var(--white); padding: 16px 28px; font-size: 12px; line-height: 1.6; }
+  .dining-img-badge strong { display: block; font-family: 'Playfair Display', serif; font-size: 16px; color: var(--gold-light); margin-bottom: 2px; }
+  .menu-tags { display: flex; gap: 8px; flex-wrap: wrap; margin: 24px 0 32px; }
+  .menu-tag { font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; padding: 8px 18px; border: 1px solid rgba(26,58,42,0.2); cursor: pointer; transition: all 0.2s; color: var(--text-mid); }
+  .menu-tag.active, .menu-tag:hover { background: var(--forest); color: var(--white); border-color: var(--forest); }
+  .menu-list { display: grid; gap: 20px; }
+  .menu-item-name { font-family: 'Playfair Display', serif; font-size: 17px; color: var(--forest); margin-bottom: 4px; }
+  .menu-item-desc { font-size: 12px; color: var(--text-muted); }
+  .menu-item-price { font-size: 13px; color: var(--gold); font-weight: 600; margin-top: 4px; }
+
+  /* ── TIMING / INFO STRIP ── */
+  .info-strip { background: var(--forest); padding: 0; }
+  .info-strip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); max-width: 1200px; margin: 0 auto; }
+  .info-item { padding: 36px 28px; border-right: 1px solid rgba(255,255,255,0.08); }
+  .info-item:last-child { border-right: none; }
+  .info-label { font-size: 9px; letter-spacing: 0.25em; color: var(--gold-light); text-transform: uppercase; margin-bottom: 8px; }
+  .info-value { font-family: 'Playfair Display', serif; font-size: 17px; color: var(--white); }
+  .info-sub { font-size: 11px; color: rgba(255,255,255,0.45); margin-top: 4px; }
+
+  /* ── GALLERY ── */
+  .gallery { background: var(--forest); padding: 100px 5%; }
+  .gallery-header { text-align: center; max-width: 600px; margin: 0 auto 52px; }
+  .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 220px); gap: 12px; max-width: 1200px; margin: 0 auto; }
+  .gal-item { overflow: hidden; border-radius: 2px; }
+  .gal-item:nth-child(1) { grid-column: span 2; }
+  .gal-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+  .gal-item:hover img { transform: scale(1.07); }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials { background: var(--warm); padding: 100px 5%; }
+  .testimonials-header { text-align: center; max-width: 600px; margin: 0 auto 52px; }
+  .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; max-width: 1200px; margin: 0 auto; }
+  .testi-card { background: var(--white); padding: 36px 32px; border-radius: 2px; }
+  .stars { color: var(--gold); font-size: 16px; margin-bottom: 16px; }
+  .testi-text { font-family: 'Cormorant Garamond', serif; font-size: 16px; color: var(--text-mid); line-height: 1.7; font-style: italic; margin-bottom: 24px; }
+  .testi-author { display: flex; gap: 14px; align-items: center; }
+  .testi-avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--forest); color: var(--gold-light); display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; flex-shrink: 0; }
+  .testi-name { font-size: 13px; font-weight: 600; color: var(--forest); }
+  .testi-loc { font-size: 11px; color: var(--text-muted); }
+
+  /* ── BOOKING SECTION ── */
+  .booking { background: var(--forest); padding: 80px 5%; }
+  .booking-wrap { max-width: 900px; margin: 0 auto; text-align: center; }
+  .booking-form { display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 12px; margin: 40px 0 20px; background: rgba(255,255,255,0.06); padding: 28px; align-items: end; }
+  .form-field label { display: block; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 7px; }
+  .form-field input, .form-field select { width: 100%; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: var(--white); padding: 12px 14px; font-family: 'Josefin Sans', sans-serif; font-size: 13px; outline: none; transition: border-color 0.2s; }
+  .form-field input:focus, .form-field select:focus { border-color: var(--gold); }
+  .form-field select option { background: var(--forest); }
+  .form-field input::placeholder { color: rgba(255,255,255,0.35); }
+  .book-submit { background: var(--gold); color: var(--forest); border: none; cursor: pointer; font-family: 'Josefin Sans', sans-serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600; padding: 14px 28px; height: fit-content; transition: background 0.2s; white-space: nowrap; }
+  .book-submit:hover { background: var(--gold-light); }
+  .booking-note { font-size: 11px; color: rgba(255,255,255,0.4); letter-spacing: 0.06em; }
+
+  /* ── CONTACT ── */
+  .contact { background: var(--cream); }
+  .contact-wrap { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.4fr; gap: 80px; }
+  .contact-info h2.section-title { margin-bottom: 28px; }
+  .contact-details { margin-top: 36px; display: flex; flex-direction: column; gap: 20px; }
+  .contact-item { display: flex; gap: 16px; align-items: flex-start; padding-bottom: 20px; border-bottom: 1px solid rgba(26,58,42,0.1); }
+  .contact-item:last-child { border-bottom: none; }
+  .contact-icon { width: 42px; height: 42px; flex-shrink: 0; background: var(--forest); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; color: var(--gold-light); }
+  .contact-text strong { display: block; font-size: 12px; letter-spacing: 0.1em; color: var(--forest); margin-bottom: 3px; }
+  .contact-text span { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
+  .contact-text a { color: var(--forest-mid); text-decoration: none; }
+  .contact-text a:hover { color: var(--gold); }
+  .contact-form { background: var(--white); padding: 44px; border-radius: 2px; box-shadow: 0 12px 48px rgba(26,58,42,0.08); }
+  .contact-form h3 { font-family: 'Playfair Display', serif; font-size: 24px; color: var(--forest); margin-bottom: 28px; }
+  .cf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .cf-field { margin-bottom: 16px; }
+  .cf-field label { display: block; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--forest); margin-bottom: 7px; font-weight: 600; }
+  .cf-field input, .cf-field textarea, .cf-field select { width: 100%; border: 1px solid rgba(26,58,42,0.2); padding: 12px 14px; font-family: 'Josefin Sans', sans-serif; font-size: 13px; color: var(--text-dark); outline: none; background: var(--cream); transition: border-color 0.2s; border-radius: 1px; }
+  .cf-field input:focus, .cf-field textarea:focus, .cf-field select:focus { border-color: var(--forest); }
+  .cf-field textarea { resize: vertical; min-height: 100px; }
+  .cf-submit { background: var(--forest); color: var(--white); border: none; cursor: pointer; font-family: 'Josefin Sans', sans-serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600; padding: 15px 40px; width: 100%; transition: background 0.2s; }
+  .cf-submit:hover { background: var(--forest-mid); }
+
+  /* ── SOCIAL BAR ── */
+  .social-bar { background: #0f2219; padding: 40px 5%; }
+  .social-bar-inner { max-width: 900px; margin: 0 auto; text-align: center; }
+  .social-bar h4 { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--white); margin-bottom: 24px; }
+  .social-icons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .soc-btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 22px; border: 1px solid rgba(255,255,255,0.15); color: rgba(255,255,255,0.75); text-decoration: none; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; transition: all 0.2s; }
+  .soc-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ── MAP ── */
+  .map-section { height: 380px; background: var(--forest-mid); position: relative; overflow: hidden; }
+  .map-section iframe { width: 100%; height: 100%; border: none; filter: saturate(0.7); }
+  .map-overlay { position: absolute; top: 50%; left: 5%; transform: translateY(-50%); background: var(--forest); color: var(--white); padding: 28px 32px; min-width: 260px; }
+  .map-overlay h4 { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--gold-light); margin-bottom: 8px; }
+  .map-overlay p { font-size: 12px; color: rgba(255,255,255,0.7); line-height: 1.6; }
+  .map-overlay .directions-btn { margin-top: 16px; display: inline-block; font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; background: var(--gold); color: var(--forest); padding: 10px 22px; text-decoration: none; font-weight: 600; font-family: 'Josefin Sans', sans-serif; transition: background 0.2s; }
+  .map-overlay .directions-btn:hover { background: var(--gold-light); }
+
+  /* ── FOOTER ── */
+  footer { background: #0f2219; color: rgba(255,255,255,0.6); padding: 70px 5% 30px; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 60px; max-width: 1200px; margin: 0 auto 50px; }
+  .footer-brand .brand-name { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--white); font-weight: 600; margin-bottom: 12px; }
+  .footer-brand p { font-size: 12px; line-height: 1.8; max-width: 260px; margin-bottom: 24px; }
+  .social-links { display: flex; gap: 12px; flex-wrap: wrap; }
+  .social-link { width: 36px; height: 36px; border: 1px solid rgba(255,255,255,0.15); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.6); font-size: 12px; text-decoration: none; transition: all 0.2s; }
+  .social-link:hover { border-color: var(--gold); color: var(--gold); }
+  .footer-col h5 { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--white); margin-bottom: 20px; font-weight: 600; }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 10px; }
+  .footer-col ul li a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 13px; transition: color 0.2s; }
+  .footer-col ul li a:hover { color: var(--gold-light); }
+  .footer-newsletter input { width: 100%; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); color: var(--white); padding: 12px 14px; font-family: 'Josefin Sans', sans-serif; font-size: 13px; outline: none; margin-bottom: 10px; transition: border-color 0.2s; }
+  .footer-newsletter input::placeholder { color: rgba(255,255,255,0.3); }
+  .footer-newsletter input:focus { border-color: var(--gold); }
+  .footer-newsletter button { width: 100%; background: var(--gold); color: var(--forest); border: none; cursor: pointer; font-family: 'Josefin Sans', sans-serif; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600; padding: 12px; transition: background 0.2s; }
+  .footer-newsletter button:hover { background: var(--gold-light); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 28px; display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; font-size: 11px; flex-wrap: wrap; gap: 10px; }
+  .footer-bottom a { color: rgba(255,255,255,0.4); text-decoration: none; }
+  .footer-bottom a:hover { color: var(--gold); }
+
+  /* ── BOOKING MODAL ── */
+  .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 2000; align-items: center; justify-content: center; }
+  .modal-backdrop.open { display: flex; }
+  .modal { background: var(--white); max-width: 520px; width: 90%; padding: 48px; position: relative; animation: modalIn 0.3s ease; }
+  @keyframes modalIn { from { opacity: 0; transform: scale(0.94) translateY(20px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+  .modal-close { position: absolute; top: 16px; right: 20px; font-size: 22px; cursor: pointer; color: var(--text-muted); background: none; border: none; line-height: 1; }
+  .modal h3 { font-family: 'Playfair Display', serif; font-size: 26px; color: var(--forest); margin-bottom: 6px; }
+  .modal .modal-sub { font-size: 12px; color: var(--text-muted); margin-bottom: 28px; }
+  .modal-success { display: none; text-align: center; padding: 20px 0; }
+  .modal-success .checkmark { font-size: 48px; margin-bottom: 16px; }
+  .modal-success h4 { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--forest); margin-bottom: 8px; }
+  .modal-success p { font-size: 13px; color: var(--text-muted); }
+
+  /* ── FLOATING CTA ── */
+  .float-book { position: fixed; bottom: 30px; right: 30px; z-index: 999; background: var(--gold); color: var(--forest); padding: 15px 28px; font-family: 'Josefin Sans', sans-serif; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600; border: none; cursor: pointer; box-shadow: 0 8px 28px rgba(200,153,42,0.45); transition: all 0.25s; display: none; }
+  .float-book.visible { display: block; }
+  .float-book:hover { background: var(--gold-light); transform: translateY(-3px); }
+
+  /* WhatsApp float */
+  .float-wa { position: fixed; bottom: 84px; right: 30px; z-index: 999; background: #25D366; color: var(--white); width: 50px; height: 50px; border-radius: 50%; border: none; cursor: pointer; font-size: 22px; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(37,211,102,0.4); text-decoration: none; transition: transform 0.2s; }
+  .float-wa:hover { transform: scale(1.1); }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    .about-grid { grid-template-columns: 1fr; gap: 50px; }
+    .about-images { height: 380px; }
+    .dining-wrap { grid-template-columns: 1fr; }
+    .dining-img { display: none; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .activities-grid { grid-template-columns: 1fr 1fr; }
+    .activities-grid .act-card:first-child { grid-column: span 2; }
+    .contact-wrap { grid-template-columns: 1fr; }
+    .booking-form { grid-template-columns: 1fr 1fr; }
+    .book-submit { grid-column: span 2; width: 100%; }
+    .info-strip-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 768px) {
+    section { padding: 70px 5%; }
+    .gallery-grid { grid-template-columns: repeat(2,1fr); grid-template-rows: repeat(3,160px); }
+    .gal-item:nth-child(1) { grid-column: span 2; }
+    .activities-grid { grid-template-columns: 1fr; }
+    .activities-grid .act-card:first-child { grid-column: span 1; }
+    .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+    .booking-form { grid-template-columns: 1fr; padding: 24px; }
+    .book-submit { grid-column: span 1; }
+    .cf-row { grid-template-columns: 1fr; }
+    .map-overlay { position: static; transform: none; margin: 0; }
+    .map-section { height: auto; }
+    .events-grid { grid-template-columns: 1fr; }
+    .info-strip-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">RV</div>
+    <div class="nav-logo-text">
+      <span class="brand">River View Heritage</span>
+      <span class="sub">Resort · Lakhanpur, Nepal</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#rooms">Rooms</a></li>
+    <li><a href="#events">Events</a></li>
+    <li><a href="#dining">Dining & Bar</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#booking" class="nav-cta">Book Now</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="toggleMenu()">About</a>
+  <a href="#rooms" onclick="toggleMenu()">Rooms</a>
+  <a href="#events" onclick="toggleMenu()">Events</a>
+  <a href="#dining" onclick="toggleMenu()">Dining & Bar</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+  <a href="#booking" onclick="toggleMenu()" style="color: var(--gold-light) !important;">Book Now</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-tagline">Lakhanpur · Near Mahendra Highway · Nepal</div>
+    <h1>River View<br><em>Heritage Resort</em></h1>
+    <p class="hero-sub">21 rooms · Fun Park · Events for 20 to 1,000 guests · Bar · Skating · Café</p>
+    <div class="hero-btns">
+      <a href="#booking" class="btn-primary">Reserve Your Stay</a>
+      <a href="#about" class="btn-outline">Discover More</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Explore</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-num">21</div>
+    <div class="stat-label">Total Rooms</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">6,772</div>
+    <div class="stat-label">m² Resort Area</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">1000</div>
+    <div class="stat-label">Event Capacity</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">24 hr</div>
+    <div class="stat-label">Security</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div class="about-images reveal">
+      <img class="about-img-main" src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=900&q=80" alt="River View Heritage Resort" loading="lazy">
+      <img class="about-img-accent" src="https://images.unsplash.com/photo-1540541338287-41700207dee6?w=600&q=80" alt="Resort grounds" loading="lazy">
+      <div class="about-badge">
+        <span class="yr">🌿</span>
+        <span class="yrtxt">Nepal</span>
+      </div>
+    </div>
+    <div class="about-content reveal">
+      <div class="section-tag">Our Story</div>
+      <h2 class="section-title">A Heritage of<br><em>Warmth & Wonder</em></h2>
+      <p class="section-desc">Located near Mahendra Highway in Lakhanpur, Nepal, River View Heritage Resort spans 6,772 m² of lush grounds with 21 rooms, a children's park, spacious parking, and world-class event facilities for 20 to 1,000 guests.</p>
+      <div class="features">
+        <div class="feature-item">
+          <div class="feature-icon">📶</div>
+          <div class="feature-text">
+            <strong>Free WiFi</strong>
+            <span>High-speed internet throughout the resort</span>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">📺</div>
+          <div class="feature-text">
+            <strong>TV in All Rooms</strong>
+            <span>Entertainment in every room</span>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🅿️</div>
+          <div class="feature-text">
+            <strong>Free Parking</strong>
+            <span>Large parking area for all guests</span>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🔒</div>
+          <div class="feature-text">
+            <strong>24-hr Security</strong>
+            <span>Round-the-clock security services</span>
+          </div>
+        </div>
+      </div>
+      <a href="#rooms" class="btn-primary" style="margin-top: 36px; display: inline-block;">Explore Rooms</a>
+    </div>
+  </div>
+</section>
+
+<!-- OPERATING HOURS INFO STRIP -->
+<div class="info-strip">
+  <div class="info-strip-grid">
+    <div class="info-item">
+      <div class="info-label">Front Counter</div>
+      <div class="info-value">8:00 AM – 9:00 PM</div>
+      <div class="info-sub">Daily</div>
+    </div>
+    <div class="info-item">
+      <div class="info-label">Check-in Hours</div>
+      <div class="info-value">9:00 PM – 12:00 AM</div>
+      <div class="info-sub">Late check-in available</div>
+    </div>
+    <div class="info-item">
+      <div class="info-label">Food Café</div>
+      <div class="info-value">8:00 AM – 9:00 PM</div>
+      <div class="info-sub">Daily service</div>
+    </div>
+    <div class="info-item">
+      <div class="info-label">Bar</div>
+      <div class="info-value">6:00 PM – 10:00 PM</div>
+      <div class="info-sub">Evening service</div>
+    </div>
+  </div>
+</div>
+
+<!-- ROOMS -->
+<section class="rooms" id="rooms">
+  <div class="rooms-header">
+    <div>
+      <div class="section-tag">Accommodation</div>
+      <h2 class="section-title">Rooms &amp; <em>Suites</em></h2>
+    </div>
+    <p class="section-desc" style="color: rgba(255,255,255,0.55); max-width: 320px;">21 rooms across three categories — all with TV & WiFi. AC available in select rooms, coming soon to all.</p>
+  </div>
+  <div class="rooms-grid">
+
+    <!-- King Bed Rooms -->
+    <div class="room-card reveal">
+      <div class="room-img-wrap">
+        <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=700&q=80" alt="King Bed Room" loading="lazy">
+        <div class="room-tag">6 Rooms</div>
+      </div>
+      <div class="room-body">
+        <div class="room-name">King Bed Room</div>
+        <p class="room-desc">Spacious rooms with a luxurious king-size bed, perfect for couples seeking comfort and privacy. Six rooms available, all with AC.</p>
+        <div class="room-amenities">
+          <span class="amenity-tag">King Bed</span>
+          <span class="amenity-tag">AC ✓</span>
+          <span class="amenity-tag">TV</span>
+          <span class="amenity-tag">WiFi</span>
+        </div>
+        <div class="room-footer">
+          <div class="room-price">
+            <div class="amt">NPR 3,500</div>
+            <div class="per">per night</div>
+          </div>
+          <button class="room-btn" onclick="openBooking('King Bed Room')">Book Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Queen Bed Rooms -->
+    <div class="room-card reveal">
+      <div class="room-img-wrap">
+        <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=700&q=80" alt="Queen Bed Room" loading="lazy">
+        <div class="room-tag">10 Rooms</div>
+      </div>
+      <div class="room-body">
+        <div class="room-name">Queen Bed Room</div>
+        <p class="room-desc">Comfortable queen-size rooms ideal for individuals and couples. 3 rooms are AC-equipped; AC coming soon to all remaining rooms.</p>
+        <div class="room-amenities">
+          <span class="amenity-tag">Queen Bed</span>
+          <span class="amenity-tag">AC (3 rooms)</span>
+          <span class="amenity-tag">TV</span>
+          <span class="amenity-tag">WiFi</span>
+        </div>
+        <div class="room-footer">
+          <div class="room-price">
+            <div class="amt">NPR 2,500</div>
+            <div class="per">per night</div>
+          </div>
+          <button class="room-btn" onclick="openBooking('Queen Bed Room')">Book Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Double Bed Rooms -->
+    <div class="room-card reveal">
+      <div class="room-img-wrap">
+        <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=700&q=80" alt="Double Bed Room" loading="lazy">
+        <div class="room-tag">5 Rooms</div>
+      </div>
+      <div class="room-body">
+        <div class="room-name">Double Bed Room</div>
+        <p class="room-desc">Cozy double-bed rooms perfect for solo travellers, friends, or budget-conscious guests. Great value in a beautiful setting.</p>
+        <div class="room-amenities">
+          <span class="amenity-tag">Double Bed</span>
+          <span class="amenity-tag">AC Coming Soon</span>
+          <span class="amenity-tag">TV</span>
+          <span class="amenity-tag">WiFi</span>
+        </div>
+        <div class="room-footer">
+          <div class="room-price">
+            <div class="amt">NPR 2,500</div>
+            <div class="per">per night</div>
+          </div>
+          <button class="room-btn" onclick="openBooking('Double Bed Room')">Book Now</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ACTIVITIES -->
+<section class="activities" id="activities">
+  <div class="activities-header">
+    <div class="section-tag">Experiences</div>
+    <h2 class="section-title">Fun for <em>Everyone</em></h2>
+    <p class="section-desc">From skating to a children's park, our 6,772 m² resort has activities the whole family will love.</p>
+  </div>
+  <div class="activities-grid">
+    <div class="act-card">
+      <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=900&q=80" alt="Resort grounds" loading="lazy">
+      <div class="act-overlay">
+        <div class="act-name">Resort Park & Grounds</div>
+        <div class="act-desc">6,772 m² of lush green grounds with children's play park, open spaces, and scenic garden walks.</div>
+      </div>
+    </div>
+    <div class="act-card">
+      <img src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=600&q=80" alt="Skating" loading="lazy">
+      <div class="act-overlay">
+        <div class="act-name">Skating Rink</div>
+        <div class="act-desc">NPR 200/hour</div>
+      </div>
+    </div>
+    <div class="act-card">
+      <img src="https://images.unsplash.com/photo-1568602471122-7832951cc4c5?w=600&q=80" alt="Children's Park" loading="lazy">
+      <div class="act-overlay">
+        <div class="act-name">Children's Park</div>
+        <div class="act-desc">Safe and fun play area for kids of all ages.</div>
+      </div>
+    </div>
+    <div class="act-card">
+      <img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=600&q=80" alt="Bar" loading="lazy">
+      <div class="act-overlay">
+        <div class="act-name">Evening Bar</div>
+        <div class="act-desc">Open 6:00 PM – 10:00 PM daily</div>
+      </div>
+    </div>
+    <div class="act-card">
+      <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&q=80" alt="Food Café" loading="lazy">
+      <div class="act-overlay">
+        <div class="act-name">Food Café</div>
+        <div class="act-desc">Open 8:00 AM – 9:00 PM daily</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section class="events" id="events">
+  <div class="events-wrap">
+    <div class="events-header reveal">
+      <div class="section-tag">Events &amp; Functions</div>
+      <h2 class="section-title">Your Event, <em>Our Venue</em></h2>
+      <p class="section-desc">From intimate gatherings to large banquets, we host events for 20 to 1,000 guests. Seminars, weddings, office events, personal celebrations — all under request.</p>
+    </div>
+    <div class="events-grid">
+      <div class="event-card reveal">
+        <div class="event-icon">🏛️</div>
+        <div class="event-name">Grand Banquet Hall</div>
+        <div class="event-desc">Our flagship event space for weddings, receptions, and large corporate gatherings with full catering and AV support.</div>
+        <div class="event-cap">Up to 1,000 guests</div>
+      </div>
+      <div class="event-card reveal">
+        <div class="event-icon">🍾</div>
+        <div class="event-name">Bottle House Hall</div>
+        <div class="event-desc">Intimate and stylish venue perfect for private parties, cocktail evenings, and mid-size celebrations.</div>
+        <div class="event-cap">Up to 60 guests</div>
+      </div>
+      <div class="event-card reveal">
+        <div class="event-icon">💼</div>
+        <div class="event-name">Seminar &amp; Office Events</div>
+        <div class="event-desc">Professional setup for corporate meetings, training sessions, seminars, and office gatherings with tech support.</div>
+        <div class="event-cap">Up to 60 guests</div>
+      </div>
+      <div class="event-card reveal">
+        <div class="event-icon">🎉</div>
+        <div class="event-name">Small Hall</div>
+        <div class="event-desc">Cozy private space for birthdays, anniversaries, baby showers, family get-togethers, and small personal events.</div>
+        <div class="event-cap">Up to 20 guests</div>
+      </div>
+    </div>
+    <div style="text-align: center; margin-top: 44px;">
+      <a href="https://wa.me/9779808192086" target="_blank" class="btn-primary">Enquire via WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- DINING & BAR -->
+<section class="dining" id="dining">
+  <div class="dining-wrap">
+    <div class="dining-img reveal">
+      <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=900&q=80" alt="Resort café and dining" loading="lazy">
+      <div class="dining-img-badge">
+        <strong>Food Café</strong>
+        Open 8 AM – 9 PM · Bar 6 PM – 10 PM
+      </div>
+    </div>
+    <div class="dining-content reveal">
+      <div class="section-tag">Food &amp; Drinks</div>
+      <h2 class="section-title">Café, Bar &<br><em>Fine Dining</em></h2>
+      <p class="section-desc">Enjoy a relaxed meal at our café, refreshing drinks at our evening bar, or a specially arranged dining experience for your event.</p>
+      <div class="menu-tags">
+        <span class="menu-tag active">Café</span>
+        <span class="menu-tag">Bar</span>
+        <span class="menu-tag">Events</span>
+      </div>
+      <div class="menu-list">
+        <div>
+          <div class="menu-item-name">All-Day Café</div>
+          <div class="menu-item-desc">Nepali & multi-cuisine meals, snacks, and beverages served fresh all day.</div>
+          <div class="menu-item-price">Open 8:00 AM – 9:00 PM</div>
+        </div>
+        <div>
+          <div class="menu-item-name">Evening Bar</div>
+          <div class="menu-item-desc">Curated drinks, cocktails, and refreshments in a relaxed ambience.</div>
+          <div class="menu-item-price">Open 6:00 PM – 10:00 PM</div>
+        </div>
+        <div>
+          <div class="menu-item-name">Event Catering</div>
+          <div class="menu-item-desc">Full catering available for banquets, seminars, and private events upon request.</div>
+          <div class="menu-item-price">Available on Request</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="gallery-header reveal">
+    <div class="section-tag">Visual Journey</div>
+    <h2 class="section-title" style="color: var(--white);">Life at <em style="color: var(--gold-light);">River View</em></h2>
+  </div>
+  <div class="gallery-grid">
+    <div class="gal-item">
+      <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=900&q=80" alt="Resort grounds" loading="lazy">
+    </div>
+    <div class="gal-item">
+      <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=600&q=80" alt="Resort facilities" loading="lazy">
+    </div>
+    <div class="gal-item">
+      <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600&q=80" alt="Resort exterior" loading="lazy">
+    </div>
+    <div class="gal-item">
+      <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=600&q=80" alt="Room interior" loading="lazy">
+    </div>
+    <div class="gal-item">
+      <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&q=80" alt="Café dining" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING SECTION -->
+<section class="booking" id="booking">
+  <div class="booking-wrap">
+    <div class="section-tag" style="justify-content: center;">Reservations</div>
+    <h2 class="section-title" style="text-align: center; color: var(--white);">Reserve Your <em style="color: var(--gold-light);">Stay</em></h2>
+    <div class="booking-form reveal">
+      <div class="form-field">
+        <label>Check-in Date</label>
+        <input type="date" id="checkin">
+      </div>
+      <div class="form-field">
+        <label>Check-out Date</label>
+        <input type="date" id="checkout">
+      </div>
+      <div class="form-field">
+        <label>Room Type</label>
+        <select id="roomtype">
+          <option value="">Select room...</option>
+          <option>King Bed Room — NPR 3,500/night</option>
+          <option>Queen Bed Room — NPR 2,500/night</option>
+          <option>Double Bed Room — NPR 2,500/night</option>
+        </select>
+      </div>
+      <button class="book-submit" onclick="openBooking()">Check Availability</button>
+    </div>
+    <p class="booking-note">📱 WhatsApp / Call: +977-9808192086 &nbsp;·&nbsp; ✉️ info@riverviewheritageresort.com</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-wrap">
+    <div class="contact-info reveal">
+      <div class="section-tag">Get In Touch</div>
+      <h2 class="section-title">We'd Love to<br><em>Hear From You</em></h2>
+      <p class="section-desc">Whether you're planning a family getaway, corporate event, or celebration — our team is ready to make it extraordinary.</p>
+      <div class="contact-details">
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div class="contact-text">
+            <strong>Location</strong>
+            <span>Lakhanpur, Nepal<br>Near Mahendra Highway</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div class="contact-text">
+            <strong>Phone / WhatsApp</strong>
+            <span><a href="tel:+9779808192086">+977-9808192086</a></span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div class="contact-text">
+            <strong>Email</strong>
+            <span><a href="mailto:info@riverviewheritageresort.com">info@riverviewheritageresort.com</a></span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🗺️</div>
+          <div class="contact-text">
+            <strong>Google Business</strong>
+            <span><a href="https://share.google/mhwBnUmvv6zRvGZ10" target="_blank">View on Google Maps</a></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form reveal">
+      <h3>Send a Message</h3>
+      <div class="cf-row">
+        <div class="cf-field">
+          <label>First Name</label>
+          <input type="text" placeholder="Your name">
+        </div>
+        <div class="cf-field">
+          <label>Phone</label>
+          <input type="tel" placeholder="+977 98XXXXXXXX">
+        </div>
+      </div>
+      <div class="cf-field">
+        <label>Email Address</label>
+        <input type="email" placeholder="your@email.com">
+      </div>
+      <div class="cf-field">
+        <label>Inquiry Type</label>
+        <select>
+          <option>Room Booking</option>
+          <option>Event / Banquet</option>
+          <option>Seminar / Office Event</option>
+          <option>Skating / Activities</option>
+          <option>General Inquiry</option>
+        </select>
+      </div>
+      <div class="cf-field">
+        <label>Message</label>
+        <textarea placeholder="Tell us about your plans, number of guests, dates, or any questions..."></textarea>
+      </div>
+      <button class="cf-submit" onclick="handleContactSubmit(this)">Send Message</button>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL BAR -->
+<div class="social-bar">
+  <div class="social-bar-inner">
+    <h4>Follow Us on Social Media</h4>
+    <div class="social-icons">
+      <a href="https://www.facebook.com/profile.php?id=100092392087626" target="_blank" class="soc-btn">📘 Facebook</a>
+      <a href="https://www.instagram.com/riverview_heritageresort?igsh=dmxuMXFmY3dtZjMy" target="_blank" class="soc-btn">📸 Instagram</a>
+      <a href="https://www.youtube.com/channel/UCT_rY_2-GKFyidJMzjbrBzw" target="_blank" class="soc-btn">▶️ YouTube</a>
+      <a href="https://www.tiktok.com/@riverviewkamal5?_r=1&_t=ZT-95Z0ZTnLjqv" target="_blank" class="soc-btn">🎵 TikTok</a>
+      <a href="https://share.google/mhwBnUmvv6zRvGZ10" target="_blank" class="soc-btn">📍 Google</a>
+    </div>
+  </div>
+</div>
+
+<!-- MAP -->
+<div class="map-section">
+  <iframe
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3560.0!2d81.65!3d28.25!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zLakhanpur+Nepal!5e0!3m2!1sen!2snp!4v1700000000000!5m2!1sen!2snp"
+    allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+    title="River View Heritage Resort Location - Lakhanpur, Nepal">
+  </iframe>
+  <div class="map-overlay">
+    <h4>Find Us</h4>
+    <p>Lakhanpur, Nepal<br>Near Mahendra Highway<br><br>📞 +977-9808192086<br>✉️ info@riverviewheritageresort.com</p>
+    <a href="https://share.google/mhwBnUmvv6zRvGZ10" target="_blank" class="directions-btn">Get Directions</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="brand-name">River View Heritage Resort</div>
+      <p>Lakhanpur, Nepal — Near Mahendra Highway. 21 rooms, children's park, banquet for 1,000, skating, bar & café. Your complete destination.</p>
+      <div class="social-links">
+        <a href="https://www.facebook.com/profile.php?id=100092392087626" target="_blank" class="social-link" title="Facebook">fb</a>
+        <a href="https://www.instagram.com/riverview_heritageresort?igsh=dmxuMXFmY3dtZjMy" target="_blank" class="social-link" title="Instagram">ig</a>
+        <a href="https://www.youtube.com/channel/UCT_rY_2-GKFyidJMzjbrBzw" target="_blank" class="social-link" title="YouTube">yt</a>
+        <a href="https://www.tiktok.com/@riverviewkamal5?_r=1&_t=ZT-95Z0ZTnLjqv" target="_blank" class="social-link" title="TikTok">tt</a>
+        <a href="mailto:info@riverviewheritageresort.com" class="social-link" title="Email">@</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Quick Links</h5>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#rooms">Rooms</a></li>
+        <li><a href="#events">Events & Banquets</a></li>
+        <li><a href="#dining">Café & Bar</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Facilities</h5>
+      <ul>
+        <li><a href="#rooms">21 Rooms</a></li>
+        <li><a href="#activities">Skating Rink</a></li>
+        <li><a href="#activities">Children's Park</a></li>
+        <li><a href="#events">Banquet Hall (1000)</a></li>
+        <li><a href="#events">Bottle House (60)</a></li>
+        <li><a href="#events">Small Hall (20)</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Contact Us</h5>
+      <p style="font-size: 12px; line-height: 1.9; margin-bottom: 16px;">
+        📍 Lakhanpur, Nepal<br>
+        Near Mahendra Highway<br>
+        📞 +977-9808192086<br>
+        ✉️ info@riverviewheritageresort.com
+      </p>
+      <a href="https://wa.me/9779808192086" target="_blank" class="btn-primary" style="font-size: 10px; padding: 11px 20px;">💬 WhatsApp Us</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 River View Heritage Resort · Lakhanpur, Nepal</span>
+    <span>
+      <a href="mailto:info@riverviewheritageresort.com">info@riverviewheritageresort.com</a>
+      &nbsp;·&nbsp;
+      <a href="https://share.google/mhwBnUmvv6zRvGZ10" target="_blank">Google Business</a>
+    </span>
+  </div>
+</footer>
+
+<!-- BOOKING MODAL -->
+<div class="modal-backdrop" id="bookingModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeBooking()">✕</button>
+    <div id="modalFormContent">
+      <h3>Reserve Your Stay</h3>
+      <p class="modal-sub" id="modalRoomLabel">Complete your booking details below</p>
+      <div class="cf-field">
+        <label>Full Name</label>
+        <input type="text" id="mName" placeholder="Your full name">
+      </div>
+      <div class="cf-row">
+        <div class="cf-field">
+          <label>Check-in</label>
+          <input type="date" id="mCheckin">
+        </div>
+        <div class="cf-field">
+          <label>Check-out</label>
+          <input type="date" id="mCheckout">
+        </div>
+      </div>
+      <div class="cf-row">
+        <div class="cf-field">
+          <label>Guests</label>
+          <select id="mGuests">
+            <option>1 Guest</option>
+            <option>2 Guests</option>
+            <option>3 Guests</option>
+            <option>4+ Guests</option>
+          </select>
+        </div>
+        <div class="cf-field">
+          <label>Phone</label>
+          <input type="tel" id="mPhone" placeholder="+977 98XXXXXXXX">
+        </div>
+      </div>
+      <div class="cf-field">
+        <label>Special Requests</label>
+        <textarea id="mRequests" placeholder="Any special requirements..." style="min-height: 70px;"></textarea>
+      </div>
+      <button class="cf-submit" onclick="submitBooking()">Confirm Booking Request</button>
+      <p style="font-size: 11px; color: var(--text-muted); margin-top: 12px; text-align: center;">Or WhatsApp us directly: <a href="https://wa.me/9779808192086" target="_blank" style="color: var(--gold);">+977-9808192086</a></p>
+    </div>
+    <div class="modal-success" id="modalSuccess">
+      <div class="checkmark">✅</div>
+      <h4>Booking Request Received!</h4>
+      <p>Thank you! Our team will confirm your reservation shortly.<br><br>
+      📞 <strong>+977-9808192086</strong><br>
+      ✉️ <strong>info@riverviewheritageresort.com</strong></p>
+    </div>
+  </div>
+</div>
+
+<!-- FLOATING BUTTONS -->
+<button class="float-book" id="floatBook" onclick="openBooking()">Book Now</button>
+<a href="https://wa.me/9779808192086" target="_blank" class="float-wa" title="WhatsApp Us">💬</a>
+
+<script>
+  // Nav scroll
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('mainNav');
+    const fb = document.getElementById('floatBook');
+    if (window.scrollY > 80) { nav.classList.add('scrolled'); fb.classList.add('visible'); }
+    else { nav.classList.remove('scrolled'); fb.classList.remove('visible'); }
+  });
+
+  // Mobile menu
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }});
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+
+  // Menu tags
+  document.querySelectorAll('.menu-tag').forEach(tag => {
+    tag.addEventListener('click', () => {
+      document.querySelectorAll('.menu-tag').forEach(t => t.classList.remove('active'));
+      tag.classList.add('active');
+    });
+  });
+
+  // Booking modal
+  function openBooking(roomName) {
+    const modal = document.getElementById('bookingModal');
+    const label = document.getElementById('modalRoomLabel');
+    const checkin = document.getElementById('checkin');
+    const roomtype = document.getElementById('roomtype');
+    if (roomName) label.textContent = 'Room: ' + roomName;
+    else if (roomtype && roomtype.value) label.textContent = 'Room: ' + roomtype.value;
+    else label.textContent = 'Complete your booking details below';
+    if (checkin && checkin.value) document.getElementById('mCheckin').value = checkin.value;
+    const checkout = document.getElementById('checkout');
+    if (checkout && checkout.value) document.getElementById('mCheckout').value = checkout.value;
+    document.getElementById('modalFormContent').style.display = 'block';
+    document.getElementById('modalSuccess').style.display = 'none';
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeBooking() {
+    document.getElementById('bookingModal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function submitBooking() {
+    const name = document.getElementById('mName').value.trim();
+    if (!name) { alert('Please enter your full name.'); return; }
+    document.getElementById('modalFormContent').style.display = 'none';
+    document.getElementById('modalSuccess').style.display = 'block';
+    setTimeout(closeBooking, 6000);
+  }
+
+  document.getElementById('bookingModal').addEventListener('click', function(e) {
+    if (e.target === this) closeBooking();
+  });
+
+  // Contact submit
+  function handleContactSubmit(btn) {
+    btn.textContent = '✓ Message Sent! We\'ll be in touch soon.';
+    btn.style.background = 'var(--forest-light)';
+    btn.disabled = true;
+    setTimeout(() => { btn.textContent = 'Send Message'; btn.style.background = ''; btn.disabled = false; }, 4000);
+  }
+
+  // Set min date on date inputs
+  const today = new Date().toISOString().split('T')[0];
+  document.querySelectorAll('input[type=date]').forEach(i => i.min = today);
+
+  // Smooth nav links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+</script>
+</body>
+</html>
